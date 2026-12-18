@@ -218,15 +218,22 @@ export function Footer() {
         <div className="footer-brand">
           <Wordmark />
           <p>
-            Materials. Engineering. Infrastructure.
-            <br />A considered approach to construction supply.
+            {contact.owner} — {contact.company}
+            <br />
+            {contact.address}
           </p>
           <a className="footer-phone" href={contact.phoneHref}>
             <Phone size={15} />
             {contact.phone}
           </a>
+          {contact.secondaryPhone && (
+            <a className="footer-phone" href={contact.secondaryPhoneHref}>
+              <Phone size={15} />
+              {contact.secondaryPhone}
+            </a>
+          )}
           <a
-            href={whatsappUrl("Hello Mahaveer, I would like to discuss a project.")}
+            href={whatsappUrl(`Hello ${contact.owner}, I would like to discuss a project.`)}
             target="_blank"
             rel="noreferrer"
           >

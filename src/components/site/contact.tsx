@@ -154,41 +154,49 @@ export function ContactPage({ product = "" }: { product?: string }) {
             <br />
             starts with a conversation.
           </SplitTextHeading>
-          <p>Share your requirements and connect directly with Mahaveer Construction Suppliers.</p>
+          <p>
+            Share your requirements and connect directly with {contact.owner} at{" "}
+            {contact.company}.
+          </p>
           <div className="contact-details">
-            <a href={contact.phoneHref}>
+            <div>
               <Phone />
               <div>
-                <span>CALL US</span>
-                <strong>{contact.phone}</strong>
+                <span>CALL US — {contact.owner.toUpperCase()}</span>
+                <a href={contact.phoneHref}>
+                  <strong>{contact.phone}</strong>
+                </a>
+                {contact.secondaryPhone && (
+                  <a href={contact.secondaryPhoneHref}>
+                    <strong>{contact.secondaryPhone}</strong>
+                  </a>
+                )}
               </div>
               <ArrowUpRight />
-            </a>
+            </div>
             <div>
               <Mail />
               <div>
                 <span>EMAIL</span>
-                <strong>{contact.email || "Email address awaiting confirmation"}</strong>
-                {contact.email && (
-                  <a href={`mailto:${contact.email}`}>
-                    Send an email
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
+                <strong>{contact.email}</strong>
+                <a href={`mailto:${contact.email}`}>
+                  Send an email
+                  <ArrowUpRight size={14} />
+                </a>
               </div>
             </div>
             <div>
               <MapPin />
               <div>
                 <span>VISIT US</span>
-                <strong>{contact.address || "Business address coming soon"}</strong>
+                <strong>{contact.address}</strong>
               </div>
             </div>
           </div>
           <Button asChild variant="outline" className="site-button">
             <a
               href={whatsappUrl(
-                `Hello Mahaveer, I would like to discuss ${product || "a project"}.`,
+                `Hello ${contact.owner}, I would like to discuss ${product || "a project"}.`,
               )}
               target="_blank"
               rel="noreferrer"
@@ -197,11 +205,20 @@ export function ContactPage({ product = "" }: { product?: string }) {
               <ArrowUpRight />
             </a>
           </Button>
-          <div className="map-area">
+          <a
+            className="map-area"
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+              `${contact.company}, ${contact.address}`,
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+          >
             <MapPin size={28} />
-            <strong>Mahaveer Construction Suppliers</strong>
-            <span>{contact.address || "Map will be available when the address is confirmed."}</span>
-          </div>
+            <strong>
+              {contact.company} — {contact.owner}
+            </strong>
+            <span>{contact.address}</span>
+          </a>
         </div>
         <EnquiryForm product={product} />
       </section>

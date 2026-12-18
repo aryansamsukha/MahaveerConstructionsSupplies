@@ -22,11 +22,15 @@ export const images = {
   building: resolveAssetUrl(building.url),
 };
 export const contact = {
+  owner: "Mayank Bhandari",
+  company: "Mahaveer Constructions & Suppliers",
   phone: "+91 97824 99222",
   phoneHref: "tel:+919782499222",
+  secondaryPhone: "+91 97841 98231",
+  secondaryPhoneHref: "tel:+919784198231",
   whatsapp: "919782499222",
-  email: "mahaveercontructionsuppliers@gmail.com",
-  address: "",
+  email: "mahaveerconstructionssuppliers@gmail.com",
+  address: "M.P. Enclave, Opp. Government School, Gadhmagri, Shobhagpura, Udaipur (Raj.) 313001",
 };
 export const categories = [
   "Waterproofing",
