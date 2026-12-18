@@ -30,6 +30,7 @@ import {
   QuoteLink,
   SectionHeading,
 } from "./shared";
+import { MotionStagger, MotionStaggerItem } from "./motion";
 
 export function AboutPage() {
   return (
@@ -274,18 +275,24 @@ export function BrandsPage() {
       <section className="section container">
         <SectionHeading
           label="OUR PARTNER PORTFOLIO"
-          title="Leading brands for every stage of construction."
+          title={
+            <>
+              Leading brands for every stage of <em>construction.</em>
+            </>
+          }
         >
           <QuoteLink>Enquire about a brand</QuoteLink>
         </SectionHeading>
-        <div className="brands-grid">
+        <MotionStagger className="brands-grid">
           {brands.map((b, i) => (
-            <article key={b.slug} className="brand-card reveal-up">
+            <MotionStaggerItem key={b.slug} className="brand-card">
               <div className="brand-card-logo">
                 <img src={b.logo} alt={b.name} loading="lazy" />
               </div>
               <div className="brand-card-body">
-                <span className="eyebrow">0{i + 1} / {b.specialty}</span>
+                <span className="eyebrow">
+                  0{i + 1} / {b.specialty}
+                </span>
                 <h3>{b.name}</h3>
                 <p>{b.description}</p>
                 <div className="brand-card-tags">
@@ -301,9 +308,9 @@ export function BrandsPage() {
                   </Link>
                 </div>
               </div>
-            </article>
+            </MotionStaggerItem>
           ))}
-        </div>
+        </MotionStagger>
       </section>
       <section className="section muted-section">
         <div className="container">

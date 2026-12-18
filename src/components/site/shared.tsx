@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { brands, faqs, products, type Product } from "@/data/catalogue";
+import { AnimatedEyebrow, AnimatedHeading, MotionReveal } from "./motion";
 import type { ReactNode } from "react";
 
 export function QuoteLink({
@@ -38,10 +39,12 @@ export function SectionHeading({
   return (
     <div className="section-heading">
       <div>
-        <span className="eyebrow">{label}</span>
-        <h2>{typeof title === "string" ? title.replace(/\\n/g, "\n") : title}</h2>
+        <AnimatedEyebrow>{label}</AnimatedEyebrow>
+        <AnimatedHeading>
+          {typeof title === "string" ? title.replace(/\\n/g, "\n") : title}
+        </AnimatedHeading>
       </div>
-      {children}
+      {children && <MotionReveal delay={0.12}>{children}</MotionReveal>}
     </div>
   );
 }
@@ -139,10 +142,10 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
 
   return (
     <section className={`brand-marquee-section ${compact ? "is-compact" : ""}`}>
-      <div className="container brand-marquee-head reveal-up">
+      <div className="container brand-marquee-head">
         <div>
-          <span className="eyebrow">TRUSTED BRAND PARTNERS</span>
-          <h3>
+          <AnimatedEyebrow>TRUSTED BRAND PARTNERS</AnimatedEyebrow>
+          <AnimatedHeading as="h3">
             {compact ? (
               <>
                 Materials from leading <em>manufacturers.</em>
@@ -152,7 +155,7 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
                 Quality without <em>compromise.</em>
               </>
             )}
-          </h3>
+          </AnimatedHeading>
         </div>
         <Button asChild variant="link" className="text-action">
           <Link to="/brands">
@@ -184,20 +187,20 @@ export function FaqSection() {
   return (
     <section className="section container faq-section">
       <div className="faq-layout">
-        <div className="faq-intro reveal-up">
-          <span className="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
-          <h2>
+        <MotionReveal className="faq-intro">
+          <AnimatedEyebrow>FREQUENTLY ASKED QUESTIONS</AnimatedEyebrow>
+          <AnimatedHeading>
             Clear answers for
             <br />
             project <em>teams.</em>
-          </h2>
+          </AnimatedHeading>
           <p>
             Straightforward details on bulk project supply, multi-brand procurement, and technical
             application support.
           </p>
           <QuoteLink>Ask a technical question</QuoteLink>
-        </div>
-        <div className="faq-list reveal-up">
+        </MotionReveal>
+        <MotionReveal className="faq-list" delay={0.1}>
           <Accordion type="single" collapsible defaultValue="faq-0">
             {faqs.map((item, i) => (
               <AccordionItem key={item.question} value={`faq-${i}`} className="faq-item">
@@ -211,7 +214,7 @@ export function FaqSection() {
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

@@ -21,6 +21,7 @@ import {
 } from "@/data/catalogue";
 import { EnquiryForm } from "./contact";
 import { BrandMarquee, CheckList, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
+import { AnimatedEyebrow, AnimatedHeading, MotionReveal, MotionStagger, MotionStaggerItem } from "./motion";
 export function HomePage() {
   return (
     <>
@@ -99,13 +100,13 @@ export function HomePage() {
             PRECISION IN EVERY DETAIL <MoveUpRight size={18} />
           </div>
         </div>
-        <div className="intro-copy">
-          <span className="eyebrow">THE MAHAVEER APPROACH</span>
-          <h2>
+        <MotionReveal className="intro-copy" delay={0.08}>
+          <AnimatedEyebrow>THE MAHAVEER APPROACH</AnimatedEyebrow>
+          <AnimatedHeading>
             Strong foundations.
             <br />
             Stronger <em>partnerships.</em>
-          </h2>
+          </AnimatedHeading>
           <p className="lead">More than materials. A partner in what comes next.</p>
           <p>
             At Mahaveer Construction Suppliers, our focus is simple: connecting your project with
@@ -124,7 +125,7 @@ export function HomePage() {
           <div className="intro-note">
             <span>01 —</span> BUILT AROUND YOUR PROJECT
           </div>
-        </div>
+        </MotionReveal>
       </section>
       <section className="section products-section">
         <div className="container">
@@ -176,12 +177,12 @@ export function HomePage() {
       <section className="section solutions-section">
         <div className="container solutions-layout">
           <div>
-            <span className="eyebrow">ENGINEERED AROUND YOUR NEEDS</span>
-            <h2>
+            <AnimatedEyebrow>ENGINEERED AROUND YOUR NEEDS</AnimatedEyebrow>
+            <AnimatedHeading>
               Complex challenges.
               <br />
               Considered <em>solutions.</em>
-            </h2>
+            </AnimatedHeading>
             <p>
               Every structure has different demands. Explore material solutions shaped around the
               application, the environment and the project.
@@ -286,13 +287,13 @@ export function HomePage() {
       </section>
       <section className="strength-section">
         <div className="container">
-          <span className="eyebrow">WHAT WE STAND FOR</span>
-          <h2>
+          <AnimatedEyebrow>WHAT WE STAND FOR</AnimatedEyebrow>
+          <AnimatedHeading>
             Good materials are the start.
             <br />
             Trust is the <em>foundation.</em>
-          </h2>
-          <div className="strength-grid">
+          </AnimatedHeading>
+          <MotionStagger className="strength-grid">
             {[
               {
                 title: "Quality, considered.",
@@ -311,13 +312,13 @@ export function HomePage() {
                 text: "Supporting the people and projects shaping the built environment.",
               },
             ].map((s, i) => (
-              <div key={s.title}>
+              <MotionStaggerItem key={s.title}>
                 <span>0{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-              </div>
+              </MotionStaggerItem>
             ))}
-          </div>
+          </MotionStagger>
         </div>
       </section>
       <section className="section container supply-proof-section">
@@ -333,9 +334,9 @@ export function HomePage() {
         >
           <QuoteLink>Discuss your BOQ</QuoteLink>
         </SectionHeading>
-        <div className="supply-proof-grid">
+        <MotionStagger className="supply-proof-grid">
           {supplyProofs.map((item) => (
-            <article key={item.label} className="supply-proof-card reveal-up">
+            <MotionStaggerItem key={item.label} className="supply-proof-card">
               <div className="supply-proof-photo">
                 <img src={item.image} alt={item.alt} loading="lazy" />
                 <div className="supply-proof-badge">
@@ -347,21 +348,21 @@ export function HomePage() {
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </div>
-            </article>
+            </MotionStaggerItem>
           ))}
-        </div>
+        </MotionStagger>
       </section>
       <BrandMarquee compact />
       <FaqSection />
       <section className="section muted-section home-enquiry-section">
         <div className="container home-enquiry-grid">
-          <div className="home-enquiry-copy reveal-up">
-            <span className="eyebrow">QUICK ENQUIRY &amp; BOQ DESK</span>
-            <h2>
+          <MotionReveal className="home-enquiry-copy">
+            <AnimatedEyebrow>QUICK ENQUIRY &amp; BOQ DESK</AnimatedEyebrow>
+            <AnimatedHeading>
               Need pricing, TDS,
               <br />
               or bulk <em>dispatch?</em>
-            </h2>
+            </AnimatedHeading>
             <p className="lead">
               Send your project requirement directly or visit our Contact page for full support.
             </p>
@@ -384,10 +385,10 @@ export function HomePage() {
                 <span>{contact.phone}</span>
               </a>
             </div>
-          </div>
-          <div className="reveal-up">
+          </MotionReveal>
+          <MotionReveal delay={0.1}>
             <EnquiryForm />
-          </div>
+          </MotionReveal>
         </div>
       </section>
       <EnquiryBand />
