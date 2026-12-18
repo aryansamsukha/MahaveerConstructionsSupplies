@@ -347,6 +347,71 @@ export const projects = [
       "An illustrative application of protective flooring and surface systems in an industrial facility.",
   },
 ];
+export const supplyProofs = [
+  {
+    metric: "06+",
+    label: "LEADING BRANDS",
+    title: "Multi-brand sourcing under one roof",
+    description:
+      "Authorised supply across Fosroc, Sika, Dr. Fixit, MYK Arment, JK Tylo, and Roff for unified procurement.",
+    image: images.building,
+    alt: "Commercial building construction site supplied with multi-brand materials",
+  },
+  {
+    metric: "BULK",
+    label: "COMMERCIAL & INFRASTRUCTURE SCALE",
+    title: "Built for large project volumes",
+    description:
+      "Consistent availability for residential towers, commercial complexes, warehouses, and highway civil packages.",
+    image: images.bridge,
+    alt: "Large-scale concrete bridge infrastructure project",
+  },
+  {
+    metric: "PHASED",
+    label: "PAN-PROJECT SCHEDULED DISPATCH",
+    title: "Timed to your site schedule",
+    description:
+      "Stage-wise material dispatches coordinated with your foundation, waterproofing, structural repair, and flooring milestones.",
+    image: images.roads,
+    alt: "Highway and civil road construction site",
+  },
+  {
+    metric: "1-ON-1",
+    label: "TECHNICAL & APPLICATION SUPPORT",
+    title: "Guidance from BOQ to application",
+    description:
+      "Product grade matching, manufacturer technical data sheets (TDS), and system compatibility support before dispatch.",
+    image: images.repair,
+    alt: "Engineer inspecting concrete repair and application",
+  },
+];
+export const faqs = [
+  {
+    question: "Can you supply bulk materials for large commercial or infrastructure projects?",
+    answer:
+      "Yes. We handle both commercial building volumes and large-scale civil infrastructure requirements, coordinating bulk quantities and phased dispatches aligned with your project schedule.",
+  },
+  {
+    question: "Do you provide technical guidance, product selection, and technical data sheets (TDS)?",
+    answer:
+      "Yes. We assist engineers, contractors, and procurement teams with substrate-appropriate product selection, system compatibility checks, and manufacturer technical data sheets (TDS) before you finalize your order.",
+  },
+  {
+    question: "Can we source multiple brands (Fosroc, Sika, Dr. Fixit, MYK Arment, JK Tylo, Roff) in a single order?",
+    answer:
+      "Yes. You can consolidate waterproofing, admixtures, repair mortars, tile adhesives, and industrial flooring systems across all six partner brands through a single point of contact.",
+  },
+  {
+    question: "How do you manage phased deliveries and ongoing site replenishment?",
+    answer:
+      "Through dedicated account coordination, we align material dispatches to your construction stages—from foundation waterproofing and concrete treatment to final tile fixing and protective floor coatings.",
+  },
+  {
+    question: "How can we share a BOQ or project requirement for a quotation?",
+    answer:
+      "Use our Contact or Product Enquiry form to prepare a structured WhatsApp enquiry or downloadable summary, or call us directly at +91 97824 99222 to discuss your BOQ.",
+  },
+];
 export function filterProducts(query: string, category: string) {
   const term = query.trim().toLowerCase();
   return products.filter(

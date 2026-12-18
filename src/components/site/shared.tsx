@@ -1,7 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Check, ChevronRight } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { brands, products, type Product } from "@/data/catalogue";
+import { brands, faqs, products, type Product } from "@/data/catalogue";
 import type { ReactNode } from "react";
 
 export function QuoteLink({
@@ -161,6 +167,42 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
               <img src={b.logo} alt={b.name} loading="lazy" />
             </Link>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+export function FaqSection() {
+  return (
+    <section className="section container faq-section">
+      <div className="faq-layout">
+        <div className="faq-intro reveal-up">
+          <span className="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>
+            Clear answers for
+            <br />
+            project teams.
+          </h2>
+          <p>
+            Straightforward details on bulk project supply, multi-brand procurement, and technical
+            application support.
+          </p>
+          <QuoteLink>Ask a technical question</QuoteLink>
+        </div>
+        <div className="faq-list reveal-up">
+          <Accordion type="single" collapsible defaultValue="faq-0">
+            {faqs.map((item, i) => (
+              <AccordionItem key={item.question} value={`faq-${i}`} className="faq-item">
+                <AccordionTrigger className="faq-trigger">
+                  <span>
+                    <i className="faq-num">0{i + 1}</i>
+                    {item.question}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="faq-content">{item.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </section>

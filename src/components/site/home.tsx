@@ -9,8 +9,15 @@ import {
   MoveUpRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { images, industries, projects, products, solutions } from "@/data/catalogue";
-import { BrandMarquee, EnquiryBand, SectionHeading, QuoteLink } from "./shared";
+import {
+  images,
+  industries,
+  projects,
+  products,
+  solutions,
+  supplyProofs,
+} from "@/data/catalogue";
+import { BrandMarquee, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
 export function HomePage() {
   return (
     <>
@@ -291,7 +298,33 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      <section className="section container supply-proof-section">
+        <SectionHeading
+          label="LARGE-SCALE SUPPLY & TECHNICAL SUPPORT"
+          title="Built for project scale.\nBacked by guidance."
+        >
+          <QuoteLink>Discuss your BOQ</QuoteLink>
+        </SectionHeading>
+        <div className="supply-proof-grid">
+          {supplyProofs.map((item) => (
+            <article key={item.label} className="supply-proof-card reveal-up">
+              <div className="supply-proof-photo">
+                <img src={item.image} alt={item.alt} loading="lazy" />
+                <div className="supply-proof-badge">
+                  <strong>{item.metric}</strong>
+                  <span>{item.label}</span>
+                </div>
+              </div>
+              <div className="supply-proof-body">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
       <BrandMarquee compact />
+      <FaqSection />
       <EnquiryBand />
     </>
   );

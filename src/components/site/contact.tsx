@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contact, products, whatsappUrl } from "@/data/catalogue";
-import { PageHero } from "./shared";
+import { FaqSection, PageHero } from "./shared";
 export function EnquiryForm({ product = "" }: { product?: string }) {
   const [ready, setReady] = useState("");
   function submit(e: FormEvent<HTMLFormElement>) {
@@ -196,6 +196,7 @@ export function ContactPage({ product = "" }: { product?: string }) {
         </div>
         <EnquiryForm product={product} />
       </section>
+      <FaqSection />
     </>
   );
 }
