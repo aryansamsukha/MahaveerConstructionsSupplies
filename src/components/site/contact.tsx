@@ -61,15 +61,19 @@ export function EnquiryForm({ product = "" }: { product?: string }) {
       <h2>Let’s get the details right.</h2>
       <div className="form-grid">
         <label>
-          Your name <span>*</span>
+          <span className="field-label">
+            Your name <span className="req">*</span>
+          </span>
           <Input name="name" required placeholder="Full name" autoComplete="name" />
         </label>
         <label>
-          Company
+          <span className="field-label">Company</span>
           <Input name="company" placeholder="Company or organisation" autoComplete="organization" />
         </label>
         <label>
-          Email address <span>*</span>
+          <span className="field-label">
+            Email address <span className="req">*</span>
+          </span>
           <Input
             name="email"
             type="email"
@@ -79,7 +83,9 @@ export function EnquiryForm({ product = "" }: { product?: string }) {
           />
         </label>
         <label>
-          Phone number <span>*</span>
+          <span className="field-label">
+            Phone number <span className="req">*</span>
+          </span>
           <Input
             name="phone"
             type="tel"
@@ -91,7 +97,7 @@ export function EnquiryForm({ product = "" }: { product?: string }) {
           />
         </label>
         <label className="form-full">
-          Product / requirement
+          <span className="field-label">Product / requirement</span>
           <Input
             name="product"
             defaultValue={product}
@@ -105,7 +111,9 @@ export function EnquiryForm({ product = "" }: { product?: string }) {
           </datalist>
         </label>
         <label className="form-full">
-          Project details <span>*</span>
+          <span className="field-label">
+            Project details <span className="req">*</span>
+          </span>
           <Textarea
             name="message"
             required

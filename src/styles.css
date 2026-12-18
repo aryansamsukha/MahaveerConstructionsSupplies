@@ -1633,7 +1633,14 @@ p {
   font-weight: 700;
 }
 
-.form-grid label span {
+.form-grid label .field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--foreground);
+}
+
+.form-grid label .req {
   color: var(--primary);
 }
 
