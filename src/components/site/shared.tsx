@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { brands, faqs, products, type Product } from "@/data/catalogue";
-import { AnimatedEyebrow, AnimatedHeading, MotionReveal } from "./motion";
+import { AnimatedEyebrow, AnimatedHeading, MotionReveal, WordStaggerHeading } from "./motion";
 import type { ReactNode } from "react";
 
 export function QuoteLink({
@@ -145,17 +145,26 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
       <div className="container brand-marquee-head">
         <div>
           <AnimatedEyebrow>TRUSTED BRAND PARTNERS</AnimatedEyebrow>
-          <AnimatedHeading as="h3">
-            {compact ? (
-              <>
-                Materials from leading <em>manufacturers.</em>
-              </>
-            ) : (
-              <>
-                Quality without <em>compromise.</em>
-              </>
-            )}
-          </AnimatedHeading>
+          {compact ? (
+            <WordStaggerHeading
+              as="h3"
+              words={[
+                { text: "Materials" },
+                { text: "from" },
+                { text: "leading" },
+                { text: "manufacturers.", italic: true },
+              ]}
+            />
+          ) : (
+            <WordStaggerHeading
+              as="h3"
+              words={[
+                { text: "Quality." },
+                { text: "Reliability." },
+                { text: "Performance.", italic: true },
+              ]}
+            />
+          )}
         </div>
         <Button asChild variant="link" className="text-action">
           <Link to="/brands">

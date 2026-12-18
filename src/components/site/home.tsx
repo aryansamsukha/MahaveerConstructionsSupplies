@@ -20,9 +20,15 @@ import {
   supplyProofs,
 } from "@/data/catalogue";
 import { EnquiryForm } from "./contact";
-import { GsapTextShowcase } from "./GsapTextShowcase";
 import { BrandMarquee, CheckList, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
-import { AnimatedEyebrow, AnimatedHeading, MotionReveal, MotionStagger, MotionStaggerItem } from "./motion";
+import {
+  AnimatedEyebrow,
+  AnimatedHeading,
+  MotionReveal,
+  MotionStagger,
+  MotionStaggerItem,
+  WordStaggerHeading,
+} from "./motion";
 export function HomePage() {
   return (
     <>
@@ -103,11 +109,14 @@ export function HomePage() {
         </div>
         <MotionReveal className="intro-copy" delay={0.08}>
           <AnimatedEyebrow>THE MAHAVEER APPROACH</AnimatedEyebrow>
-          <AnimatedHeading>
-            Strong foundations.
-            <br />
-            Stronger <em>partnerships.</em>
-          </AnimatedHeading>
+          <WordStaggerHeading
+            words={[
+              { text: "Strong" },
+              { text: "foundations.", breakAfter: true },
+              { text: "Stronger" },
+              { text: "partnerships.", italic: true },
+            ]}
+          />
           <p className="lead">More than materials. A partner in what comes next.</p>
           <p>
             At Mahaveer Construction Suppliers, our focus is simple: connecting your project with
@@ -322,7 +331,6 @@ export function HomePage() {
           </MotionStagger>
         </div>
       </section>
-      <GsapTextShowcase />
       <section className="section container supply-proof-section">
         <SectionHeading
           label="LARGE-SCALE SUPPLY & TECHNICAL SUPPORT"

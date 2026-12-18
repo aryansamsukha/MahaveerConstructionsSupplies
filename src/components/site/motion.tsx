@@ -33,12 +33,65 @@ export function AnimatedHeading({
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y: 28, clipPath: "inset(0 0 100% 0)" }}
-      whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
-      transition={{ duration: 0.72, delay, ease: EASE }}
+      transition={{ duration: 0.65, delay, ease: EASE }}
     >
       {children}
+    </Tag>
+  );
+}
+
+export type StaggerWord = {
+  text: string;
+  italic?: boolean;
+  breakAfter?: boolean;
+};
+
+export function WordStaggerHeading({
+  words,
+  as = "h2",
+  className,
+  stagger = 0.09,
+}: {
+  words: StaggerWord[];
+  as?: "h1" | "h2" | "h3";
+  className?: string;
+  stagger?: number;
+}) {
+  const Tag = motion[as];
+  return (
+    <Tag
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: { staggerChildren: stagger },
+        },
+      }}
+    >
+      {words.map((word, idx) => (
+        <span key={`${word.text}-${idx}`}>
+          <motion.span
+            style={{ display: "inline-block" }}
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.55, ease: EASE },
+              },
+            }}
+          >
+            {word.italic ? <em>{word.text}</em> : word.text}
+          </motion.span>
+          {word.breakAfter ? <br /> : idx < words.length - 1 ? " " : null}
+        </span>
+      ))}
     </Tag>
   );
 }
