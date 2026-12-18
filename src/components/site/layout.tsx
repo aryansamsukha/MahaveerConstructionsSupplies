@@ -1,6 +1,13 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ChevronDown, Menu, X, Phone, MessageCircle } from "lucide-react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
+}
 import { Button } from "@/components/ui/button";
 import { contact, categories, solutions, whatsappUrl } from "@/data/catalogue";
 import { QuoteLink } from "./shared";
@@ -34,10 +41,13 @@ export function Wordmark() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [chapter, setChapter] = useState("");
+  const progressRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
     setOpen(false);
+    setChapter("");
   }, [location.pathname]);
 
   useEffect(() => {
@@ -46,6 +56,56 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useGSAP(
+    () => {
+      if (typeof window === "undefined") return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const bar = progressRef.current;
+
+      const triggers: ScrollTrigger[] = [];
+
+      if (bar && !reduced) {
+        const tween = gsap.fromTo(
+          bar,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.25,
+            },
+          },
+        );
+        if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
+      }
+
+      const chapterNodes = document.querySelectorAll<HTMLElement>("[data-chapter]");
+      chapterNodes.forEach((node) => {
+        const label = node.dataset.chapter || "";
+        if (!label) return;
+        const st = ScrollTrigger.create({
+          trigger: node,
+          start: "top 55%",
+          end: "bottom 55%",
+          onEnter: () => setChapter(label),
+          onEnterBack: () => setChapter(label),
+          onLeaveBack: () => {
+            if (node.id === "introduction") setChapter("");
+          },
+        });
+        triggers.push(st);
+      });
+
+      return () => {
+        triggers.forEach((t) => t.kill());
+      };
+    },
+    { dependencies: [location.pathname] },
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -59,8 +119,10 @@ export function Header() {
     to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="header-inner">
+    <>
+      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+        <div ref={progressRef} className="scroll-progress-bar" aria-hidden="true" />
+        <div className="header-inner">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
@@ -140,6 +202,13 @@ export function Header() {
         </nav>
       )}
     </header>
+      {scrolled && chapter && (
+        <div className="chapter-pill" aria-live="polite">
+          <span className="chapter-dot" />
+          <span>{chapter}</span>
+        </div>
+      )}
+    </>
   );
 }
 export function Footer() {

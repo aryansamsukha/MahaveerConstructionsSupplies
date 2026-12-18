@@ -142,7 +142,10 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
   const items = [...brands, ...brands];
 
   return (
-    <section className={`brand-marquee-section ${compact ? "is-compact" : ""}`}>
+    <section
+      className={`brand-marquee-section ${compact ? "is-compact" : ""}`}
+      data-chapter={compact ? undefined : "04 / Brands"}
+    >
       <div className="container brand-marquee-head">
         <div>
           <AnimatedEyebrow>TRUSTED BRAND PARTNERS</AnimatedEyebrow>

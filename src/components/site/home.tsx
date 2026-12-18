@@ -95,7 +95,7 @@ export function HomePage() {
           ))}
         </div>
       </div>
-      <section id="introduction" className="section container intro-section">
+      <section id="introduction" className="section container intro-section" data-chapter="01 / Approach">
         <div className="intro-image">
           <img
             src={images.building}
@@ -133,7 +133,7 @@ export function HomePage() {
           </div>
         </MotionReveal>
       </section>
-      <section className="section products-section">
+      <section className="section products-section" data-chapter="02 / Products">
         <div className="container">
           <SectionHeading
             label="MATERIALS THAT MAKE A DIFFERENCE"
@@ -180,7 +180,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="section solutions-section">
+      <section className="section solutions-section" data-chapter="03 / Solutions">
         <div className="container solutions-layout">
           <div>
             <AnimatedEyebrow>ENGINEERED AROUND YOUR NEEDS</AnimatedEyebrow>
@@ -327,7 +327,7 @@ export function HomePage() {
           </MotionStagger>
         </div>
       </section>
-      <section className="section container supply-proof-section">
+      <section className="section container supply-proof-section" data-chapter="05 / Supply Proof">
         <SectionHeading
           label="LARGE-SCALE SUPPLY & TECHNICAL SUPPORT"
           title={
@@ -360,7 +360,7 @@ export function HomePage() {
       </section>
       <BrandMarquee compact />
       <FaqSection />
-      <section className="section muted-section home-enquiry-section">
+      <section className="section muted-section home-enquiry-section" data-chapter="06 / Enquiry">
         <div className="container home-enquiry-grid">
           <MotionReveal className="home-enquiry-copy">
             <AnimatedEyebrow>QUICK ENQUIRY &amp; BOQ DESK</AnimatedEyebrow>
