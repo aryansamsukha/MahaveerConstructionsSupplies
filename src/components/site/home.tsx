@@ -23,12 +23,11 @@ import { EnquiryForm } from "./contact";
 import { BrandMarquee, CheckList, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
 import {
   AnimatedEyebrow,
-  AnimatedHeading,
   MotionReveal,
   MotionStagger,
   MotionStaggerItem,
-  WordStaggerHeading,
 } from "./motion";
+import { SplitTextHeading } from "./SplitTextHeading";
 export function HomePage() {
   return (
     <>
@@ -44,13 +43,13 @@ export function HomePage() {
           <span className="hero-eyebrow">
             <span /> MATERIALS. ENGINEERING. INFRASTRUCTURE.
           </span>
-          <h1>
+          <SplitTextHeading as="h1">
             Building the
             <br />
             foundation
             <br />
             of <em>progress.</em>
-          </h1>
+          </SplitTextHeading>
           <p>
             Reliable construction materials and engineering solutions
             <br className="desktop-break" /> for the projects shaping tomorrow.
@@ -109,14 +108,11 @@ export function HomePage() {
         </div>
         <MotionReveal className="intro-copy" delay={0.08}>
           <AnimatedEyebrow>THE MAHAVEER APPROACH</AnimatedEyebrow>
-          <WordStaggerHeading
-            words={[
-              { text: "Strong" },
-              { text: "foundations.", breakAfter: true },
-              { text: "Stronger" },
-              { text: "partnerships.", italic: true },
-            ]}
-          />
+          <SplitTextHeading>
+            Strong foundations.
+            <br />
+            Stronger <em>partnerships.</em>
+          </SplitTextHeading>
           <p className="lead">More than materials. A partner in what comes next.</p>
           <p>
             At Mahaveer Construction Suppliers, our focus is simple: connecting your project with
@@ -188,11 +184,11 @@ export function HomePage() {
         <div className="container solutions-layout">
           <div>
             <AnimatedEyebrow>ENGINEERED AROUND YOUR NEEDS</AnimatedEyebrow>
-            <AnimatedHeading>
+            <SplitTextHeading>
               Complex challenges.
               <br />
               Considered <em>solutions.</em>
-            </AnimatedHeading>
+            </SplitTextHeading>
             <p>
               Every structure has different demands. Explore material solutions shaped around the
               application, the environment and the project.
@@ -298,11 +294,11 @@ export function HomePage() {
       <section className="strength-section">
         <div className="container">
           <AnimatedEyebrow>WHAT WE STAND FOR</AnimatedEyebrow>
-          <AnimatedHeading>
+          <SplitTextHeading>
             Good materials are the start.
             <br />
             Trust is the <em>foundation.</em>
-          </AnimatedHeading>
+          </SplitTextHeading>
           <MotionStagger className="strength-grid">
             {[
               {
@@ -368,11 +364,11 @@ export function HomePage() {
         <div className="container home-enquiry-grid">
           <MotionReveal className="home-enquiry-copy">
             <AnimatedEyebrow>QUICK ENQUIRY &amp; BOQ DESK</AnimatedEyebrow>
-            <AnimatedHeading>
+            <SplitTextHeading>
               Need pricing, TDS,
               <br />
               or bulk <em>dispatch?</em>
-            </AnimatedHeading>
+            </SplitTextHeading>
             <p className="lead">
               Send your project requirement directly or visit our Contact page for full support.
             </p>

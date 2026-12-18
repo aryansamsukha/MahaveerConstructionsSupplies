@@ -2271,10 +2271,6 @@ p {
   animation: hero-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
 
-.hero-content h1 {
-  animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-
 .hero-content p {
   animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }

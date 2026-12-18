@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contact, products, whatsappUrl } from "@/data/catalogue";
 import { FaqSection, PageHero } from "./shared";
+import { SplitTextHeading } from "./SplitTextHeading";
 export function EnquiryForm({ product = "" }: { product?: string }) {
   const [ready, setReady] = useState("");
   function submit(e: FormEvent<HTMLFormElement>) {
@@ -148,11 +149,11 @@ export function ContactPage({ product = "" }: { product?: string }) {
       <section className="section container contact-layout">
         <div>
           <span className="eyebrow">GET IN TOUCH</span>
-          <h2>
+          <SplitTextHeading>
             Every good project
             <br />
             starts with a conversation.
-          </h2>
+          </SplitTextHeading>
           <p>Share your requirements and connect directly with Mahaveer Construction Suppliers.</p>
           <div className="contact-details">
             <a href={contact.phoneHref}>

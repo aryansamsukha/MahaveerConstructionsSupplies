@@ -8,7 +8,8 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { brands, faqs, products, type Product } from "@/data/catalogue";
-import { AnimatedEyebrow, AnimatedHeading, MotionReveal, WordStaggerHeading } from "./motion";
+import { AnimatedEyebrow, MotionReveal } from "./motion";
+import { SplitTextHeading } from "./SplitTextHeading";
 import type { ReactNode } from "react";
 
 export function QuoteLink({
@@ -40,9 +41,9 @@ export function SectionHeading({
     <div className="section-heading">
       <div>
         <AnimatedEyebrow>{label}</AnimatedEyebrow>
-        <AnimatedHeading>
+        <SplitTextHeading>
           {typeof title === "string" ? title.replace(/\\n/g, "\n") : title}
-        </AnimatedHeading>
+        </SplitTextHeading>
       </div>
       {children && <MotionReveal delay={0.12}>{children}</MotionReveal>}
     </div>
@@ -69,7 +70,7 @@ export function PageHero({
           <span>{label}</span>
         </div>
         <span className="eyebrow">MAHAVEER CONSTRUCTION SUPPLIERS</span>
-        <h1>{title.replace(/\\n/g, "\n")}</h1>
+        <SplitTextHeading as="h1">{title.replace(/\\n/g, "\n")}</SplitTextHeading>
         <p>{description}</p>
       </div>
     </section>
@@ -145,26 +146,17 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
       <div className="container brand-marquee-head">
         <div>
           <AnimatedEyebrow>TRUSTED BRAND PARTNERS</AnimatedEyebrow>
-          {compact ? (
-            <WordStaggerHeading
-              as="h3"
-              words={[
-                { text: "Materials" },
-                { text: "from" },
-                { text: "leading" },
-                { text: "manufacturers.", italic: true },
-              ]}
-            />
-          ) : (
-            <WordStaggerHeading
-              as="h3"
-              words={[
-                { text: "Quality." },
-                { text: "Reliability." },
-                { text: "Performance.", italic: true },
-              ]}
-            />
-          )}
+          <SplitTextHeading as="h3">
+            {compact ? (
+              <>
+                Materials from leading <em>manufacturers.</em>
+              </>
+            ) : (
+              <>
+                Quality. Reliability. <em>Performance.</em>
+              </>
+            )}
+          </SplitTextHeading>
         </div>
         <Button asChild variant="link" className="text-action">
           <Link to="/brands">
@@ -198,11 +190,11 @@ export function FaqSection() {
       <div className="faq-layout">
         <MotionReveal className="faq-intro">
           <AnimatedEyebrow>FREQUENTLY ASKED QUESTIONS</AnimatedEyebrow>
-          <AnimatedHeading>
+          <SplitTextHeading>
             Clear answers for
             <br />
             project <em>teams.</em>
-          </AnimatedHeading>
+          </SplitTextHeading>
           <p>
             Straightforward details on bulk project supply, multi-brand procurement, and technical
             application support.
@@ -234,11 +226,11 @@ export function EnquiryBand() {
       <div className="container">
         <div>
           <span className="eyebrow">LET’S BUILD SOMETHING THAT LASTS</span>
-          <h2>
+          <SplitTextHeading>
             Your next project.
             <br />
             Our full attention.
-          </h2>
+          </SplitTextHeading>
         </div>
         <div>
           <p>
