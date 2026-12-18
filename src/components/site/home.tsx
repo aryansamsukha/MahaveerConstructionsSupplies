@@ -104,7 +104,7 @@ export function HomePage() {
           <h2>
             Strong foundations.
             <br />
-            Stronger partnerships.
+            Stronger <em>partnerships.</em>
           </h2>
           <p className="lead">More than materials. A partner in what comes next.</p>
           <p>
@@ -130,7 +130,13 @@ export function HomePage() {
         <div className="container">
           <SectionHeading
             label="MATERIALS THAT MAKE A DIFFERENCE"
-            title="The right products.\nFor every stage."
+            title={
+              <>
+                The right products.
+                <br />
+                For every <em>stage.</em>
+              </>
+            }
           >
             <Button asChild variant="link" className="text-action">
               <Link to="/products">
@@ -174,7 +180,7 @@ export function HomePage() {
             <h2>
               Complex challenges.
               <br />
-              Considered solutions.
+              Considered <em>solutions.</em>
             </h2>
             <p>
               Every structure has different demands. Explore material solutions shaped around the
@@ -211,7 +217,13 @@ export function HomePage() {
         <div className="container">
           <SectionHeading
             label="BUILT FOR THE WORLD AROUND US"
-            title="Across sectors.\nBeyond expectations."
+            title={
+              <>
+                Across sectors.
+                <br />
+                Beyond <em>expectations.</em>
+              </>
+            }
           >
             <Button asChild variant="link" className="text-action">
               <Link to="/industries">
@@ -234,7 +246,14 @@ export function HomePage() {
         </div>
       </section>
       <section className="section container">
-        <SectionHeading label="MATERIALS IN CONTEXT" title="Where possibilities take shape.">
+        <SectionHeading
+          label="MATERIALS IN CONTEXT"
+          title={
+            <>
+              Where possibilities take <em>shape.</em>
+            </>
+          }
+        >
           <Button asChild variant="link" className="text-action">
             <Link to="/projects">
               View project applications
@@ -271,7 +290,7 @@ export function HomePage() {
           <h2>
             Good materials are the start.
             <br />
-            Trust is the foundation.
+            Trust is the <em>foundation.</em>
           </h2>
           <div className="strength-grid">
             {[
@@ -304,7 +323,13 @@ export function HomePage() {
       <section className="section container supply-proof-section">
         <SectionHeading
           label="LARGE-SCALE SUPPLY & TECHNICAL SUPPORT"
-          title="Built for project scale.\nBacked by guidance."
+          title={
+            <>
+              Built for project scale.
+              <br />
+              Backed by <em>guidance.</em>
+            </>
+          }
         >
           <QuoteLink>Discuss your BOQ</QuoteLink>
         </SectionHeading>
@@ -335,7 +360,7 @@ export function HomePage() {
             <h2>
               Need pricing, TDS,
               <br />
-              or bulk dispatch?
+              or bulk <em>dispatch?</em>
             </h2>
             <p className="lead">
               Send your project requirement directly or visit our Contact page for full support.

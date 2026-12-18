@@ -32,14 +32,14 @@ export function SectionHeading({
   children,
 }: {
   label: string;
-  title: string;
+  title: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <div className="section-heading">
       <div>
         <span className="eyebrow">{label}</span>
-        <h2>{title.replace(/\\n/g, "\n")}</h2>
+        <h2>{typeof title === "string" ? title.replace(/\\n/g, "\n") : title}</h2>
       </div>
       {children}
     </div>
@@ -143,7 +143,15 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
         <div>
           <span className="eyebrow">TRUSTED BRAND PARTNERS</span>
           <h3>
-            {compact ? "Materials from leading manufacturers" : "Quality without compromise."}
+            {compact ? (
+              <>
+                Materials from leading <em>manufacturers.</em>
+              </>
+            ) : (
+              <>
+                Quality without <em>compromise.</em>
+              </>
+            )}
           </h3>
         </div>
         <Button asChild variant="link" className="text-action">
@@ -181,7 +189,7 @@ export function FaqSection() {
           <h2>
             Clear answers for
             <br />
-            project teams.
+            project <em>teams.</em>
           </h2>
           <p>
             Straightforward details on bulk project supply, multi-brand procurement, and technical

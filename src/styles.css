@@ -726,6 +726,34 @@ p {
   align-items: end;
   gap: 2rem;
   margin-bottom: 3.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading .eyebrow,
+.intro-copy .eyebrow,
+.solutions-layout .eyebrow,
+.strength-section .eyebrow,
+.faq-intro .eyebrow,
+.home-enquiry-copy .eyebrow,
+.brand-marquee-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-heading .eyebrow::before,
+.intro-copy .eyebrow::before,
+.solutions-layout .eyebrow::before,
+.strength-section .eyebrow::before,
+.faq-intro .eyebrow::before,
+.home-enquiry-copy .eyebrow::before,
+.brand-marquee-head .eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: var(--primary);
+  flex-shrink: 0;
 }
 
 .section-heading h2 {
