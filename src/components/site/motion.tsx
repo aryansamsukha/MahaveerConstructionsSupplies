@@ -33,10 +33,10 @@ export function AnimatedHeading({
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 28, clipPath: "inset(0 0 100% 0)" }}
+      whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
       viewport={VIEWPORT}
-      transition={{ duration: 0.65, delay, ease: EASE }}
+      transition={{ duration: 0.72, delay, ease: EASE }}
     >
       {children}
     </Tag>

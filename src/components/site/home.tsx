@@ -20,7 +20,7 @@ import {
   supplyProofs,
 } from "@/data/catalogue";
 import { EnquiryForm } from "./contact";
-import { GsapKineticBand } from "./GsapKineticBand";
+import { GsapTextShowcase } from "./GsapTextShowcase";
 import { BrandMarquee, CheckList, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
 import { AnimatedEyebrow, AnimatedHeading, MotionReveal, MotionStagger, MotionStaggerItem } from "./motion";
 export function HomePage() {
@@ -322,7 +322,7 @@ export function HomePage() {
           </MotionStagger>
         </div>
       </section>
-      <GsapKineticBand />
+      <GsapTextShowcase />
       <section className="section container supply-proof-section">
         <SectionHeading
           label="LARGE-SCALE SUPPLY & TECHNICAL SUPPORT"
