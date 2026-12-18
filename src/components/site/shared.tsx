@@ -129,7 +129,11 @@ export function CheckList({ items }: { items: string[] }) {
   );
 }
 export function BrandMarquee({ compact = false }: { compact?: boolean }) {
-  const items = [...brands, ...brands];
+  const rowOneBase = brands;
+  const rowTwoBase = [...brands.slice(3), ...brands.slice(0, 3)];
+  const rowOne = [...rowOneBase, ...rowOneBase];
+  const rowTwo = [...rowTwoBase, ...rowTwoBase];
+
   return (
     <section className={`brand-marquee-section ${compact ? "is-compact" : ""}`}>
       <div className="container brand-marquee-head reveal-up">
@@ -144,25 +148,38 @@ export function BrandMarquee({ compact = false }: { compact?: boolean }) {
           </Link>
         </Button>
       </div>
-      <div className="brand-marquee" aria-label="Partner brands slider">
-        <div className="brand-marquee-track">
-          {items.map((b, idx) => (
-            <Link
-              key={`${b.slug}-${idx}`}
-              to="/brands"
-              className="brand-marquee-card"
-              aria-hidden={idx >= brands.length}
-              tabIndex={idx >= brands.length ? -1 : undefined}
-            >
-              <div className="brand-marquee-logo">
+      <div className="brand-marquee-rows" aria-label="Partner brands dual slider">
+        <div className="brand-marquee">
+          <div className="brand-marquee-track is-left">
+            {rowOne.map((b, idx) => (
+              <Link
+                key={`r1-${b.slug}-${idx}`}
+                to="/brands"
+                className="brand-marquee-tile"
+                aria-label={b.name}
+                aria-hidden={idx >= rowOneBase.length}
+                tabIndex={idx >= rowOneBase.length ? -1 : undefined}
+              >
                 <img src={b.logo} alt={b.name} loading="lazy" />
-              </div>
-              <div className="brand-marquee-meta">
-                <strong>{b.name}</strong>
-                <span>{b.specialty}</span>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="brand-marquee">
+          <div className="brand-marquee-track is-right">
+            {rowTwo.map((b, idx) => (
+              <Link
+                key={`r2-${b.slug}-${idx}`}
+                to="/brands"
+                className="brand-marquee-tile"
+                aria-label={b.name}
+                aria-hidden={idx >= rowTwoBase.length}
+                tabIndex={idx >= rowTwoBase.length ? -1 : undefined}
+              >
+                <img src={b.logo} alt={b.name} loading="lazy" />
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

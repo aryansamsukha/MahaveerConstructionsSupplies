@@ -1985,6 +1985,11 @@
 .brand-marquee-section.is-compact .brand-marquee-head h3 {
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
 }
+.brand-marquee-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 .brand-marquee {
   position: relative;
   width: 100%;
@@ -1994,15 +1999,20 @@
 }
 .brand-marquee-track {
   display: flex;
-  gap: 1.25rem;
+  gap: 1rem;
   width: max-content;
-  padding-block: 0.5rem;
-  animation: brand-marquee 30s linear infinite;
+  padding-block: 0.25rem;
+}
+.brand-marquee-track.is-left {
+  animation: brand-marquee-left 26s linear infinite;
+}
+.brand-marquee-track.is-right {
+  animation: brand-marquee-right 36s linear infinite;
 }
 .brand-marquee:hover .brand-marquee-track {
   animation-play-state: paused;
 }
-@keyframes brand-marquee {
+@keyframes brand-marquee-left {
   from {
     transform: translateX(0);
   }
@@ -2010,64 +2020,51 @@
     transform: translateX(-50%);
   }
 }
-.brand-marquee-card {
+@keyframes brand-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.brand-marquee-tile {
+  width: 16.5rem;
+  height: 6.25rem;
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  min-width: 19.5rem;
-  padding: 0.9rem 1.2rem;
-  background: var(--card);
+  justify-content: center;
+  padding: 1.15rem 2rem;
+  background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.07);
   transition:
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
-.brand-marquee-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
-  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.14);
+.brand-marquee-section.is-compact .brand-marquee-tile {
+  width: 14.5rem;
+  height: 5.25rem;
+  padding: 0.9rem 1.5rem;
 }
-.brand-marquee-logo {
-  width: 6.25rem;
-  height: 3.75rem;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 0.7rem;
-  background: #ffffff;
-  border-radius: 8px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-}
-.brand-marquee-logo img {
+.brand-marquee-tile img {
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.brand-marquee-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
+.brand-marquee-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.14);
 }
-.brand-marquee-meta strong {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--foreground);
-  letter-spacing: -0.015em;
-}
-.brand-marquee-meta span {
-  font-size: 0.76rem;
-  color: var(--muted-foreground);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.brand-marquee-tile:hover img {
+  transform: scale(1.06);
 }
 
 /* Dedicated Brands Page Grid */
@@ -2186,7 +2183,10 @@
     align-items: flex-start;
     gap: 0.75rem;
   }
-  .brand-marquee-card {
-    min-width: 16.5rem;
+  .brand-marquee-tile,
+  .brand-marquee-section.is-compact .brand-marquee-tile {
+    width: 13rem;
+    height: 5rem;
+    padding: 0.85rem 1.25rem;
   }
 }
