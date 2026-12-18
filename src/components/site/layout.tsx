@@ -16,15 +16,17 @@ const links = [
 ] as const;
 export function Wordmark() {
   return (
-    <Link to="/" className="wordmark" aria-label="Mahaveer Construction Suppliers home">
-      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path
-          d="M3 33V13L12 6L20 13L28 6L37 13V33H29V17L24 21V33H16V21L11 17V33H3Z"
-          fill="currentColor"
-        />
+    <Link to="/" className="wordmark" aria-label="Mahaveer Construction & Suppliers home">
+      <svg viewBox="0 0 64 56" fill="none" aria-hidden="true">
+        <path d="M17 20.5L22.5 16.5V29.5L17 25V20.5Z" fill="var(--primary)" />
+        <path d="M24.8 14.8L30.8 10.5V35.8L24.8 31.2V14.8Z" fill="var(--primary)" />
+        <path d="M33.2 12.2L39.2 16.5V31.2L33.2 35.8V12.2Z" fill="var(--primary)" />
+        <path d="M41.5 18.2L47 22V25L41.5 29.5V18.2Z" fill="var(--primary)" />
+        <path d="M8 46V21.5L30.8 39V46L15.5 34.2V46H8Z" fill="currentColor" />
+        <path d="M56 46V21.5L33.2 39V46L48.5 34.2V46H56Z" fill="currentColor" />
       </svg>
       <span>
-        MAHAVEER<small>CONSTRUCTION SUPPLIERS</small>
+        MAHAVEER<small>CONSTRUCTION &amp; SUPPLIERS</small>
       </span>
     </Link>
   );

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#0d1b2e"/>
+  <!-- 4 rising bronze/gold towers -->
+  <path d="M21 25.5L25.5 22.5V31.5L21 28V25.5Z" fill="#c58443"/>
+  <path d="M27.2 21.3L31.2 18.5V35.8L27.2 32.8V21.3Z" fill="#c58443"/>
+  <path d="M32.8 18.5L36.8 21.3V32.8L32.8 35.8V18.5Z" fill="#c58443"/>
+  <path d="M38.5 22.5L43 25.5V28L38.5 31.5V22.5Z" fill="#c58443"/>
+  <!-- Left & Right M legs -->
+  <path d="M14 45V26L31.2 39.2V45L20 36.2V45H14Z" fill="#ffffff"/>
+  <path d="M50 45V26L32.8 39.2V45L44 36.2V45H50Z" fill="#ffffff"/>
+</svg>

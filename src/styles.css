@@ -329,8 +329,10 @@
     flex-shrink: 0;
   }
   .wordmark svg {
-    width: 2.2rem;
-    color: var(--primary);
+    width: 2.6rem;
+    height: auto;
+    color: var(--primary-foreground);
+    flex-shrink: 0;
   }
   .wordmark small {
     display: block;
