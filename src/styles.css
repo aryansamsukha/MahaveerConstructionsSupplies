@@ -239,7 +239,7 @@
 }
 
 .section {
-  padding-block: clamp(5rem, 9vw, 9rem);
+  padding-block: clamp(3rem, 5vw, 4.75rem);
 }
 
 .eyebrow,
@@ -725,8 +725,8 @@ p {
   justify-content: space-between;
   align-items: end;
   gap: 2rem;
-  margin-bottom: 3.5rem;
-  padding-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1037,7 +1037,7 @@ p {
 }
 
 .strength-section {
-  padding-block: clamp(5rem, 9vw, 9rem);
+  padding-block: clamp(3rem, 5vw, 4.75rem);
   background: var(--secondary);
 }
 
@@ -1074,7 +1074,7 @@ p {
   overflow: hidden;
   background: var(--primary);
   color: var(--primary-foreground);
-  padding-block: clamp(5rem, 9vw, 8rem);
+  padding-block: clamp(3.25rem, 5vw, 4.75rem);
 }
 
 .enquiry-band::after {
@@ -2312,7 +2312,7 @@ p {
 
 /* Brand Marquee Slider */
 .brand-marquee-section {
-  padding-block: clamp(4rem, 7vw, 6.5rem);
+  padding-block: clamp(2.5rem, 4vw, 3.75rem);
   background: var(--background);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -2320,7 +2320,7 @@ p {
 }
 
 .brand-marquee-section.is-compact {
-  padding-block: clamp(2.8rem, 4.5vw, 4rem);
+  padding-block: clamp(2rem, 3.2vw, 2.75rem);
   background: var(--secondary);
 }
 
