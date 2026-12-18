@@ -128,15 +128,53 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    document.documentElement.classList.add("reveal-ready");
+    const targets = document.querySelectorAll(
+      ".reveal-up, .section-heading, .product-card, .solution-card, .strength-grid > div, .values-grid > div, .project-card, .industry-home-grid > a",
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    targets.forEach((el, i) => {
+      el.classList.add("reveal-up");
+      (el as HTMLElement).style.setProperty("--reveal-delay", `${(i % 4) * 70}ms`);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Header />
-      <main
-        className="page-transition"
-        key={useRouterState({ select: (state) => state.location.pathname })}
-      >
+      <main className="page-transition" key={pathname}>
         <Outlet />
       </main>
       <Footer />

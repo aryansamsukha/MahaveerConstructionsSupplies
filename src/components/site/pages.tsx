@@ -13,6 +13,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+  brands,
   categories,
   filterProducts,
   images,
@@ -20,7 +21,15 @@ import {
   projects,
   solutions,
 } from "@/data/catalogue";
-import { CheckList, EnquiryBand, PageHero, ProductCard, QuoteLink, SectionHeading } from "./shared";
+import {
+  BrandMarquee,
+  CheckList,
+  EnquiryBand,
+  PageHero,
+  ProductCard,
+  QuoteLink,
+  SectionHeading,
+} from "./shared";
 
 export function AboutPage() {
   return (
@@ -208,6 +217,7 @@ export function ProductsPage({ initialCategory = "All products" }: { initialCate
           </div>
         </div>
       </section>
+      <BrandMarquee compact />
       <EnquiryBand />
     </>
   );
@@ -247,6 +257,7 @@ export function SolutionsPage() {
           ))}
         </div>
       </section>
+      <BrandMarquee compact />
       <EnquiryBand />
     </>
   );
@@ -256,57 +267,59 @@ export function BrandsPage() {
     <>
       <PageHero
         label="Brands"
-        title="Strong products.\nConsidered partnerships."
-        description="Our approach to brand selection puts your application and material requirements first."
+        title="Strong products.\nTrusted partners."
+        description="We supply proven construction chemical and material systems from India's and the world's leading manufacturers."
       />
-      <section className="section container editorial-grid">
-        <div>
-          <span className="eyebrow">OUR PARTNER PORTFOLIO</span>
-          <h2>
-            Quality deserves
-            <br />
-            the right name.
-          </h2>
-        </div>
-        <div>
-          <p className="lead">Confirmed brand information is being prepared.</p>
-          <p>
-            We will publish partner names, logos and product ranges once the business confirms its
-            authorised relationships. No brand representation is implied by this concept.
-          </p>
-          <QuoteLink>Enquire about a brand</QuoteLink>
-        </div>
-      </section>
-      <section className="container brand-placeholder-grid">
-        {[
-          "Waterproofing systems",
-          "Flooring & coatings",
-          "Insulation materials",
-          "Concrete & civil materials",
-        ].map((c, i) => (
-          <div key={c} className="brand-placeholder">
-            <span className="brand-symbol">
-              <Layers size={32} />
-            </span>
-            <span className="eyebrow">PARTNER SLOT 0{i + 1}</span>
-            <h3>{c}</h3>
-            <p>Brand confirmation pending</p>
-          </div>
-        ))}
-      </section>
+      <BrandMarquee />
       <section className="section container">
         <SectionHeading
-          label="OUR SELECTION PRINCIPLES"
-          title="The application leads the choice."
-        />
-        <CheckList
-          items={[
-            "Suitability for the intended application",
-            "Compatibility with the wider material system",
-            "Availability confirmed for each enquiry",
-            "Technical documentation requested for the selected product",
-          ]}
-        />
+          label="OUR PARTNER PORTFOLIO"
+          title="Leading brands for every stage of construction."
+        >
+          <QuoteLink>Enquire about a brand</QuoteLink>
+        </SectionHeading>
+        <div className="brands-grid">
+          {brands.map((b, i) => (
+            <article key={b.slug} className="brand-card reveal-up">
+              <div className="brand-card-logo">
+                <img src={b.logo} alt={b.name} loading="lazy" />
+              </div>
+              <div className="brand-card-body">
+                <span className="eyebrow">0{i + 1} / {b.specialty}</span>
+                <h3>{b.name}</h3>
+                <p>{b.description}</p>
+                <div className="brand-card-tags">
+                  {b.categories.map((cat) => (
+                    <Link key={cat} to="/products" search={{ category: cat }}>
+                      {cat}
+                    </Link>
+                  ))}
+                </div>
+                <div className="brand-card-footer">
+                  <Link to="/contact" search={{ product: b.name }}>
+                    Enquire about {b.name} <ArrowUpRight size={15} />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="section muted-section">
+        <div className="container">
+          <SectionHeading
+            label="OUR SELECTION PRINCIPLES"
+            title="The application leads the choice."
+          />
+          <CheckList
+            items={[
+              "Suitability for the intended application",
+              "Compatibility with the wider material system",
+              "Availability confirmed for each enquiry",
+              "Technical documentation provided for the selected product",
+            ]}
+          />
+        </div>
       </section>
       <EnquiryBand />
     </>

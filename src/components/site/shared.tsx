@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Check, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { products, type Product } from "@/data/catalogue";
+import { brands, products, type Product } from "@/data/catalogue";
 import type { ReactNode } from "react";
 
 export function QuoteLink({
@@ -126,6 +126,46 @@ export function CheckList({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+export function BrandMarquee({ compact = false }: { compact?: boolean }) {
+  const items = [...brands, ...brands];
+  return (
+    <section className={`brand-marquee-section ${compact ? "is-compact" : ""}`}>
+      <div className="container brand-marquee-head reveal-up">
+        <div>
+          <span className="eyebrow">TRUSTED BRAND PARTNERS</span>
+          <h3>{compact ? "Materials from leading manufacturers" : "Quality without compromise."}</h3>
+        </div>
+        <Button asChild variant="link" className="text-action">
+          <Link to="/brands">
+            Explore all brands
+            <ArrowUpRight />
+          </Link>
+        </Button>
+      </div>
+      <div className="brand-marquee" aria-label="Partner brands slider">
+        <div className="brand-marquee-track">
+          {items.map((b, idx) => (
+            <Link
+              key={`${b.slug}-${idx}`}
+              to="/brands"
+              className="brand-marquee-card"
+              aria-hidden={idx >= brands.length}
+              tabIndex={idx >= brands.length ? -1 : undefined}
+            >
+              <div className="brand-marquee-logo">
+                <img src={b.logo} alt={b.name} loading="lazy" />
+              </div>
+              <div className="brand-marquee-meta">
+                <strong>{b.name}</strong>
+                <span>{b.specialty}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 export function EnquiryBand() {

@@ -257,6 +257,70 @@ export const industries = [
     description: "Application-focused supply for construction and infrastructure maintenance.",
   },
 ];
+export type Brand = {
+  slug: string;
+  name: string;
+  logo: string;
+  specialty: string;
+  description: string;
+  categories: string[];
+};
+export const brands: Brand[] = [
+  {
+    slug: "fosroc",
+    name: "Fosroc",
+    logo: "/brands/fosroc.svg",
+    specialty: "Constructive Solutions & Admixtures",
+    description:
+      "Global specialist in construction chemicals including concrete admixtures, waterproofing membranes, structural repair mortars, and industrial flooring.",
+    categories: ["Waterproofing", "Concrete & Repair", "Flooring"],
+  },
+  {
+    slug: "sika",
+    name: "Sika",
+    logo: "/brands/sika.png",
+    specialty: "Bonding, Sealing & Structural Systems",
+    description:
+      "Swiss specialty chemical systems engineered for waterproofing, concrete protection, joint sealing, structural strengthening, and roof assemblies.",
+    categories: ["Waterproofing", "Concrete & Repair", "Road & Civil"],
+  },
+  {
+    slug: "dr-fixit",
+    name: "Dr. Fixit",
+    logo: "/brands/dr-fixit.png",
+    specialty: "Waterproofing & Damp Protection",
+    description:
+      "Comprehensive waterproofing coatings, integral liquid compounds, crack fillers, and terrace protection systems from Pidilite.",
+    categories: ["Waterproofing", "Concrete & Repair"],
+  },
+  {
+    slug: "myk-arment",
+    name: "MYK Arment",
+    logo: "/brands/myk-arment.png",
+    specialty: "Concrete Chemicals & Industrial Flooring",
+    description:
+      "German-engineered construction chemical range covering high-performance grouts, repair systems, epoxy flooring, and waterproofing.",
+    categories: ["Flooring", "Concrete & Repair", "Waterproofing"],
+  },
+  {
+    slug: "jk-tylo",
+    name: "JK Tylo",
+    logo: "/brands/jk-tylo.png",
+    specialty: "Tile Adhesives & Polymer Grouts",
+    description:
+      "Polymer-modified tile adhesives, stone fixing mortars, and waterproof grouts from JK Cement for interior and exterior surfaces.",
+    categories: ["Flooring", "Concrete & Repair"],
+  },
+  {
+    slug: "roff",
+    name: "Roff",
+    logo: "/brands/roff.png",
+    specialty: "Tile & Stone Fixing Solutions",
+    description:
+      "Specialized tile adhesives, epoxy grouts, stone sealers, and surface preparation systems engineered for durable installations.",
+    categories: ["Flooring", "Waterproofing"],
+  },
+];
 export const projects = [
   {
     slug: "highway-infrastructure",

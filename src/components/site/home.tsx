@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { images, industries, projects, products, solutions } from "@/data/catalogue";
-import { EnquiryBand, SectionHeading, QuoteLink } from "./shared";
+import { BrandMarquee, EnquiryBand, SectionHeading, QuoteLink } from "./shared";
 export function HomePage() {
   return (
     <>
@@ -196,20 +196,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="brand-strip container">
-        <div>
-          <span className="eyebrow">THE RIGHT PARTNERS. THE RIGHT MATERIALS.</span>
-          <h2>Quality without compromise.</h2>
-        </div>
-        <div className="brand-pending">
-          <span>BRAND PARTNERS</span>
-          <p>Confirmed partner portfolio coming soon.</p>
-          <Link to="/brands">
-            Our brand approach
-            <ArrowUpRight size={15} />
-          </Link>
-        </div>
-      </section>
+      <BrandMarquee />
       <section className="section industry-section">
         <div className="container">
           <SectionHeading
@@ -304,6 +291,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      <BrandMarquee compact />
       <EnquiryBand />
     </>
   );
