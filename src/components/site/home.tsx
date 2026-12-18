@@ -7,9 +7,11 @@ import {
   Compass,
   Truck,
   MoveUpRight,
+  Phone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  contact,
   images,
   industries,
   projects,
@@ -17,7 +19,8 @@ import {
   solutions,
   supplyProofs,
 } from "@/data/catalogue";
-import { BrandMarquee, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
+import { EnquiryForm } from "./contact";
+import { BrandMarquee, CheckList, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
 export function HomePage() {
   return (
     <>
@@ -325,6 +328,43 @@ export function HomePage() {
       </section>
       <BrandMarquee compact />
       <FaqSection />
+      <section className="section muted-section home-enquiry-section">
+        <div className="container home-enquiry-grid">
+          <div className="home-enquiry-copy reveal-up">
+            <span className="eyebrow">QUICK ENQUIRY &amp; BOQ DESK</span>
+            <h2>
+              Need pricing, TDS,
+              <br />
+              or bulk dispatch?
+            </h2>
+            <p className="lead">
+              Send your project requirement directly or visit our Contact page for full support.
+            </p>
+            <CheckList
+              items={[
+                "Same-day quotation support for BOQ & bulk quantities",
+                "Multi-brand sourcing across Fosroc, Sika, Dr. Fixit, MYK Arment, JK Tylo & Roff",
+                "Technical data sheets (TDS) and application compatibility guidance",
+              ]}
+            />
+            <div className="home-enquiry-actions">
+              <Button asChild variant="outline" className="site-button">
+                <Link to="/contact">
+                  Visit Contact Us page
+                  <ArrowUpRight />
+                </Link>
+              </Button>
+              <a className="home-enquiry-phone" href={contact.phoneHref}>
+                <Phone size={16} />
+                <span>{contact.phone}</span>
+              </a>
+            </div>
+          </div>
+          <div className="reveal-up">
+            <EnquiryForm />
+          </div>
+        </div>
+      </section>
       <EnquiryBand />
     </>
   );
