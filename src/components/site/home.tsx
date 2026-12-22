@@ -299,7 +299,7 @@ export function HomePage() {
           ))}
         </div>
       </section>
-      <WorkShowcase limit={6} />
+      <WorkShowcase isHome />
       <section className="strength-section">
         <div className="container">
           <AnimatedEyebrow>WHAT WE STAND FOR</AnimatedEyebrow>

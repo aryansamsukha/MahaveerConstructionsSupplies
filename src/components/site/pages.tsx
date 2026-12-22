@@ -373,19 +373,62 @@ export function ProjectsPage() {
     <>
       <PageHero
         label="Projects"
-        title="See the bigger picture."
-        description="Explore illustrative project applications across infrastructure, commercial construction and industry."
+        title="From bare concrete\nto watertight finish."
+        description="Step through our real on-site waterproofing, membrane, and ponding-verification applications."
         image={images.bridge}
       />
-      <WorkShowcase showFilters />
-      <section className="section container">
-        <div className="project-notice">
-          <ShieldCheck size={20} />
-          <p>
-            Illustrative portfolio — these are application concepts, not completed Mahaveer
-            projects. Confirmed project references will be added when supplied.
-          </p>
+      <section className="section muted-section project-process-band">
+        <div className="container">
+          <SectionHeading
+            label="HOW TO READ OUR SITE WORK"
+            title={
+              <>
+                Four disciplined stages on <em>every site.</em>
+              </>
+            }
+          />
+          <div className="project-process-grid">
+            {[
+              {
+                step: "01",
+                title: "Substrate Prep & Chipping",
+                text: "Mechanical hacking, laitance removal, and pipe-sleeve grouting ensure strong chemical bonding.",
+              },
+              {
+                step: "02",
+                title: "Coving & Fillet Detailing",
+                text: "Polymer-modified mortar fillets reinforce critical wall-to-slab and parapet junctions.",
+              },
+              {
+                step: "03",
+                title: "Membrane & Slurry Coats",
+                text: "Multi-coat cementitious slurries, elastomeric liquid membranes, and torch-on APP sheets.",
+              },
+              {
+                step: "04",
+                title: "Fleece & Ponding Verification",
+                text: "Non-woven geotextile protection and compartmentalized standing-water ponding tests.",
+              },
+            ].map((item) => (
+              <div key={item.step} className="project-process-card">
+                <span className="eyebrow">STAGE {item.step}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
+      </section>
+      <WorkShowcase />
+      <section className="section container">
+        <SectionHeading
+          label="SECTOR APPLICATIONS"
+          title={
+            <>
+              Illustrative <em>case scopes.</em>
+            </>
+          }
+        />
         <div className="project-list-grid">
           {projects.map((p) => (
             <Link
