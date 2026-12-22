@@ -1,5 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, Check, ChevronRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  X,
+} from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -7,10 +15,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { brands, faqs, products, type Product } from "@/data/catalogue";
-import { AnimatedEyebrow, MotionReveal } from "./motion";
+import { brands, faqs, products, workGallery, type Product } from "@/data/catalogue";
+import { AnimatedEyebrow, MotionReveal, MotionStagger, MotionStaggerItem } from "./motion";
 import { SplitTextHeading } from "./SplitTextHeading";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 export function QuoteLink({
   children = "Request a quote",
@@ -220,6 +228,167 @@ export function FaqSection() {
           </Accordion>
         </MotionReveal>
       </div>
+    </section>
+  );
+}
+const WORK_CATEGORIES = [
+  "All Applications",
+  "Liquid Membrane",
+  "Terrace Waterproofing",
+  "Wet Area & Basement",
+  "Ponding Test & Geotextile",
+] as const;
+
+export function WorkShowcase({
+  limit,
+  showFilters = false,
+}: {
+  limit?: number;
+  showFilters?: boolean;
+}) {
+  const [activeCategory, setActiveCategory] = useState<string>("All Applications");
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const filtered =
+    activeCategory === "All Applications"
+      ? workGallery
+      : workGallery.filter((item) => item.category === activeCategory);
+  const items = limit ? filtered.slice(0, limit) : filtered;
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
+      }
+      if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + items.length) % items.length,
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, items.length]);
+
+  const activePhoto = lightboxIndex !== null ? items[lightboxIndex] : null;
+
+  return (
+    <section className="section container work-showcase-section">
+      <SectionHeading
+        label="ON-SITE APPLICATIONS"
+        title={
+          <>
+            Real site work.
+            <br />
+            Proven <em>usability.</em>
+          </>
+        }
+      >
+        {limit ? (
+          <Button asChild variant="link" className="text-action">
+            <Link to="/projects">
+              View all {workGallery.length} site photos
+              <ArrowUpRight />
+            </Link>
+          </Button>
+        ) : (
+          <QuoteLink>Discuss your site</QuoteLink>
+        )}
+      </SectionHeading>
+
+      {showFilters && (
+        <div className="work-filter-bar" role="tablist" aria-label="Filter site application photos">
+          {WORK_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === cat}
+              className={`work-filter-pill ${activeCategory === cat ? "is-active" : ""}`}
+              onClick={() => {
+                setActiveCategory(cat);
+                setLightboxIndex(null);
+              }}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <MotionStagger className="work-gallery-grid" key={activeCategory}>
+        {items.map((photo, idx) => (
+          <MotionStaggerItem key={photo.id} className="work-photo-card">
+            <button
+              type="button"
+              className="work-photo-btn"
+              onClick={() => setLightboxIndex(idx)}
+              aria-label={`View ${photo.title}`}
+            >
+              <div className="work-photo-frame">
+                <img src={photo.src} alt={photo.title} loading="lazy" />
+                <span className="work-photo-zoom" aria-hidden="true">
+                  <Maximize2 size={15} />
+                </span>
+              </div>
+              <div className="work-photo-info">
+                <span className="eyebrow">{photo.category}</span>
+                <h3>{photo.title}</h3>
+                <p>{photo.application}</p>
+              </div>
+            </button>
+          </MotionStaggerItem>
+        ))}
+      </MotionStagger>
+
+      {activePhoto && lightboxIndex !== null && (
+        <div
+          className="work-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.title}
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div className="work-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="work-lightbox-close"
+              aria-label="Close photo preview"
+              onClick={() => setLightboxIndex(null)}
+            >
+              <X size={20} />
+            </button>
+            <button
+              type="button"
+              className="work-lightbox-nav is-prev"
+              aria-label="Previous photo"
+              onClick={() =>
+                setLightboxIndex((lightboxIndex - 1 + items.length) % items.length)
+              }
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <img src={activePhoto.src} alt={activePhoto.title} />
+            <button
+              type="button"
+              className="work-lightbox-nav is-next"
+              aria-label="Next photo"
+              onClick={() => setLightboxIndex((lightboxIndex + 1) % items.length)}
+            >
+              <ChevronRight size={22} />
+            </button>
+            <div className="work-lightbox-caption">
+              <span className="eyebrow">
+                {lightboxIndex + 1} / {items.length} — {activePhoto.category}
+              </span>
+              <h3>{activePhoto.title}</h3>
+              <p>{activePhoto.application}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

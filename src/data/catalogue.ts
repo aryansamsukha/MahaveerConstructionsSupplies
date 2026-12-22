@@ -389,6 +389,117 @@ export const supplyProofs = [
     alt: "Engineer inspecting concrete repair and application",
   },
 ];
+export type WorkPhoto = {
+  id: string;
+  src: string;
+  title: string;
+  category:
+    | "Liquid Membrane"
+    | "Terrace Waterproofing"
+    | "Wet Area & Basement"
+    | "Ponding Test & Geotextile";
+  application: string;
+};
+export const workGallery: WorkPhoto[] = [
+  {
+    id: "liquid-membrane-trowel",
+    src: "/work/liquid-membrane-trowel-application.jpg",
+    title: "Seamless Polyurethane Liquid Membrane",
+    category: "Liquid Membrane",
+    application: "Trowel-applied elastomeric waterproofing membrane on prepared terrace slab.",
+  },
+  {
+    id: "terrace-brush-1",
+    src: "/work/terrace-brush-coat-1.jpg",
+    title: "Cementitious Brush Coat (First Pass)",
+    category: "Terrace Waterproofing",
+    application: "Two-component polymer-modified cementitious slurry brushed onto roof slab.",
+  },
+  {
+    id: "terrace-brush-2",
+    src: "/work/terrace-brush-coat-2.jpg",
+    title: "Cross-Coat Slurry Application",
+    category: "Terrace Waterproofing",
+    application: "Uniform second-coat waterproofing application for pinhole-free coverage.",
+  },
+  {
+    id: "terrace-completed",
+    src: "/work/terrace-completed-coat.jpg",
+    title: "Finished Terrace Waterproofing & Coving",
+    category: "Terrace Waterproofing",
+    application: "Cured seamless terrace membrane with reinforced parapet wall skirting.",
+  },
+  {
+    id: "geotextile-layer",
+    src: "/work/geotextile-protection-layer.jpg",
+    title: "Non-Woven Geotextile Protection Layer",
+    category: "Ponding Test & Geotextile",
+    application: "Protective separation geotextile fleece laid over waterproofed roof membrane.",
+  },
+  {
+    id: "wet-area-sunken",
+    src: "/work/wet-area-sunken-waterproofing.jpg",
+    title: "Wet Area & Sunken Slab Waterproofing",
+    category: "Wet Area & Basement",
+    application: "Sunken toilet slab and dado wall waterproofing prior to screed and tiling.",
+  },
+  {
+    id: "corridor-basement",
+    src: "/work/corridor-basement-waterproofing.jpg",
+    title: "Internal Corridor & Floor Waterproofing",
+    category: "Wet Area & Basement",
+    application: "Floor-to-skirting damp-proof treatment across multi-room interior corridor.",
+  },
+  {
+    id: "commercial-ponding-1",
+    src: "/work/commercial-roof-ponding-1.jpg",
+    title: "Commercial Roof Plinth & Pipe Ponding Test",
+    category: "Ponding Test & Geotextile",
+    application: "Standing-water leak verification around rooftop service pipework and plinths.",
+  },
+  {
+    id: "commercial-ponding-2",
+    src: "/work/commercial-roof-ponding-2.jpg",
+    title: "Bunded Terrace Water-Retention Test",
+    category: "Ponding Test & Geotextile",
+    application: "Compartmentalized roof bays tested under standing water for zero seepage.",
+  },
+  {
+    id: "multi-bay-ponding",
+    src: "/work/multi-bay-ponding-test.jpg",
+    title: "Multi-Zone Terrace Ponding Verification",
+    category: "Ponding Test & Geotextile",
+    application: "Full-terrace bunding check confirming watertightness across large spans.",
+  },
+  {
+    id: "terrace-ponding-inspection",
+    src: "/work/terrace-ponding-inspection.jpg",
+    title: "On-Site Ponding Quality Inspection",
+    category: "Ponding Test & Geotextile",
+    application: "Site inspection of water-filled test bays across completed roof waterproofing.",
+  },
+  {
+    id: "parapet-curing-ponding",
+    src: "/work/parapet-curing-ponding-test.jpg",
+    title: "Parapet Coving & Curing Ponding Check",
+    category: "Ponding Test & Geotextile",
+    application: "Standing-water check along parapet junction and chamfered fillet.",
+  },
+  {
+    id: "slab-ponding-verification",
+    src: "/work/slab-ponding-verification.jpg",
+    title: "Roof Slab Watertightness Verification",
+    category: "Ponding Test & Geotextile",
+    application: "Post-application ponding test verifying uniform membrane integrity.",
+  },
+  {
+    id: "junction-ponding-check",
+    src: "/work/junction-ponding-check.jpg",
+    title: "Column & Wall Junction Ponding Check",
+    category: "Ponding Test & Geotextile",
+    application: "Critical column-to-slab and parapet junction tested under standing water.",
+  },
+];
 export const faqs = [
   {
     question: "Can you supply bulk materials for large commercial or infrastructure projects?",

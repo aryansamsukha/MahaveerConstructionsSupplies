@@ -29,6 +29,7 @@ import {
   ProductCard,
   QuoteLink,
   SectionHeading,
+  WorkShowcase,
 } from "./shared";
 import { MotionStagger, MotionStaggerItem } from "./motion";
 
@@ -376,6 +377,7 @@ export function ProjectsPage() {
         description="Explore illustrative project applications across infrastructure, commercial construction and industry."
         image={images.bridge}
       />
+      <WorkShowcase showFilters />
       <section className="section container">
         <div className="project-notice">
           <ShieldCheck size={20} />

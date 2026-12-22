@@ -20,7 +20,15 @@ import {
   supplyProofs,
 } from "@/data/catalogue";
 import { EnquiryForm } from "./contact";
-import { BrandMarquee, CheckList, EnquiryBand, FaqSection, SectionHeading, QuoteLink } from "./shared";
+import {
+  BrandMarquee,
+  CheckList,
+  EnquiryBand,
+  FaqSection,
+  SectionHeading,
+  QuoteLink,
+  WorkShowcase,
+} from "./shared";
 import {
   AnimatedEyebrow,
   MotionReveal,
@@ -291,6 +299,7 @@ export function HomePage() {
           ))}
         </div>
       </section>
+      <WorkShowcase limit={6} />
       <section className="strength-section">
         <div className="container">
           <AnimatedEyebrow>WHAT WE STAND FOR</AnimatedEyebrow>
