@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
-export const VIEWPORT = { once: true, amount: 0.18 } as const;
+export const VIEWPORT = { once: true, amount: "some" } as const;
 
 export function AnimatedEyebrow({ children, className = "eyebrow" }: { children: ReactNode; className?: string }) {
   return (
