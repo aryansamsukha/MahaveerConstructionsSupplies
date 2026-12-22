@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -7,8 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
-  Pause,
-  Play,
   X,
 } from "lucide-react";
 import {
@@ -21,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { brands, faqs, products, workGallery, type Product } from "@/data/catalogue";
 import { AnimatedEyebrow, MotionReveal, MotionStagger, MotionStaggerItem } from "./motion";
 import { SplitTextHeading } from "./SplitTextHeading";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export function QuoteLink({
   children = "Request a quote",
@@ -242,29 +239,6 @@ const WORK_CATEGORIES = [
   "Ponding Test & Geotextile",
 ] as const;
 
-const CATEGORY_INSIGHTS: Record<string, { summary: string; brands: string }> = {
-  "Liquid Membrane": {
-    summary:
-      "Seamless elastomeric & APP torch-on membranes bridge hairline structural cracks and resist UV and standing water.",
-    brands: "Fosroc · Sika · Dr. Fixit",
-  },
-  "Terrace Waterproofing": {
-    summary:
-      "Multi-coat polymer-modified cementitious slurries and parapet coving seal the entire roof deck before screed.",
-    brands: "Dr. Fixit · Fosroc · MYK Arment",
-  },
-  "Wet Area & Basement": {
-    summary:
-      "Mechanical chipping, pipe-sleeve grouting, and dado-wall coatings prevent dampness and seepage in sunken slabs and corridors.",
-    brands: "Sika · MYK Arment · Roff · JK Tylo",
-  },
-  "Ponding Test & Geotextile": {
-    summary:
-      "Every waterproofed slab undergoes compartmentalized standing-water ponding tests and geotextile fleece protection before finishing.",
-    brands: "Fosroc · Sika · Dr. Fixit",
-  },
-};
-
 export function WorkShowcase({
   isHome = false,
 }: {
@@ -273,48 +247,45 @@ export function WorkShowcase({
   isHome?: boolean;
 }) {
   const [activeCategory, setActiveCategory] = useState<string>("All Applications");
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   const items =
     activeCategory === "All Applications"
       ? workGallery
       : workGallery.filter((item) => item.category === activeCategory);
 
-  const safeIndex = items.length ? currentIndex % items.length : 0;
-  const activePhoto = items[safeIndex] ?? workGallery[0];
-  const insight = CATEGORY_INSIGHTS[activePhoto.category] ?? CATEGORY_INSIGHTS["Terrace Waterproofing"];
+  useEffect(() => {
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    }
+  }, [activeCategory]);
 
   useEffect(() => {
-    if (!autoPlay || lightboxOpen || items.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % items.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [autoPlay, lightboxOpen, items.length]);
-
-  useEffect(() => {
+    if (lightboxIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!lightboxOpen) return;
-      if (e.key === "Escape") setLightboxOpen(false);
-      if (e.key === "ArrowRight") setCurrentIndex((prev) => (prev + 1) % items.length);
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
+      }
       if (e.key === "ArrowLeft") {
-        setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + items.length) % items.length,
+        );
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxOpen, items.length]);
+  }, [lightboxIndex, items.length]);
 
-  const goPrev = () => {
-    setAutoPlay(false);
-    setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
+  const scrollTrack = (dir: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(320, el.clientWidth * 0.72);
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
-  const goNext = () => {
-    setAutoPlay(false);
-    setCurrentIndex((prev) => (prev + 1) % items.length);
-  };
+
+  const activePhoto = lightboxIndex !== null ? items[lightboxIndex] : null;
 
   return (
     <section className="section container work-showcase-section">
@@ -328,152 +299,91 @@ export function WorkShowcase({
           </>
         }
       >
-        {isHome ? (
-          <Button asChild variant="link" className="text-action">
-            <Link to="/projects">
-              Explore full project showcase
-              <ArrowUpRight />
-            </Link>
-          </Button>
-        ) : (
-          <QuoteLink>Discuss your site</QuoteLink>
-        )}
-      </SectionHeading>
-
-      <div className="work-filter-bar" role="tablist" aria-label="Filter site application stages">
-        {WORK_CATEGORIES.map((cat) => {
-          const count =
-            cat === "All Applications"
-              ? workGallery.length
-              : workGallery.filter((i) => i.category === cat).length;
-          return (
+        <div className="work-header-actions">
+          <div className="work-nav-arrows">
             <button
-              key={cat}
               type="button"
-              role="tab"
-              aria-selected={activeCategory === cat}
-              className={`work-filter-pill ${activeCategory === cat ? "is-active" : ""}`}
-              onClick={() => {
-                setActiveCategory(cat);
-                setCurrentIndex(0);
-              }}
+              onClick={() => scrollTrack(-1)}
+              aria-label="Scroll applications left"
             >
-              <span>{cat}</span>
-              <i className="work-filter-count">{count}</i>
+              <ChevronLeft size={18} />
             </button>
-          );
-        })}
-      </div>
-
-      <div className="work-slider-shell">
-        <div className="work-slider-stage">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activePhoto.id}
-              className="work-slider-media"
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            <button
+              type="button"
+              onClick={() => scrollTrack(1)}
+              aria-label="Scroll applications right"
             >
-              <img src={activePhoto.src} alt={activePhoto.title} />
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="work-slider-badge">
-            <span>
-              {String(safeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            className="work-stage-zoom"
-            aria-label={`Inspect ${activePhoto.title} fullscreen`}
-            onClick={() => setLightboxOpen(true)}
-          >
-            <Maximize2 size={16} />
-            <span>Expand</span>
-          </button>
-
-          <div className="work-stage-arrows">
-            <button type="button" onClick={goPrev} aria-label="Previous application photo">
-              <ChevronLeft size={20} />
-            </button>
-            <button type="button" onClick={goNext} aria-label="Next application photo">
-              <ChevronRight size={20} />
+              <ChevronRight size={18} />
             </button>
           </div>
-        </div>
-
-        <div className="work-slider-panel">
-          <div className="work-slider-panel-top">
-            <span className="eyebrow">{activePhoto.category}</span>
-            <h3>{activePhoto.title}</h3>
-            <p className="work-slider-desc">{activePhoto.application}</p>
-          </div>
-
-          <div className="work-slider-insight">
-            <span className="work-insight-label">WHY THIS STAGE MATTERS</span>
-            <p>{insight.summary}</p>
-            <div className="work-insight-brands">
-              <span>COMPATIBLE BRANDS</span>
-              <strong>{insight.brands}</strong>
-            </div>
-          </div>
-
-          <div className="work-slider-controls">
-            <Button asChild className="site-button">
-              <Link to="/contact" search={{ product: activePhoto.title }}>
-                Enquire about this system
+          {isHome && (
+            <Button asChild variant="link" className="text-action">
+              <Link to="/projects">
+                All projects
                 <ArrowUpRight />
               </Link>
             </Button>
-            <button
-              type="button"
-              className="work-autoplay-btn"
-              onClick={() => setAutoPlay((p) => !p)}
-              aria-label={autoPlay ? "Pause slider" : "Play slider"}
-            >
-              {autoPlay ? <Pause size={15} /> : <Play size={15} />}
-              <span>{autoPlay ? "Auto-sliding" : "Paused"}</span>
-            </button>
-          </div>
+          )}
         </div>
-      </div>
+      </SectionHeading>
 
-      <div className="work-filmstrip" aria-label="Site photo thumbnails">
-        {items.map((photo, idx) => (
+      <div className="work-filter-bar" role="tablist" aria-label="Filter site application stages">
+        {WORK_CATEGORIES.map((cat) => (
           <button
-            key={photo.id}
+            key={cat}
             type="button"
-            className={`work-thumb ${idx === safeIndex ? "is-active" : ""}`}
+            role="tab"
+            aria-selected={activeCategory === cat}
+            className={`work-filter-pill ${activeCategory === cat ? "is-active" : ""}`}
             onClick={() => {
-              setAutoPlay(false);
-              setCurrentIndex(idx);
+              setActiveCategory(cat);
+              setLightboxIndex(null);
             }}
-            aria-label={`Select ${photo.title}`}
           >
-            <img src={photo.src} alt={photo.title} loading="lazy" />
-            <span>{photo.title}</span>
+            {cat}
           </button>
         ))}
       </div>
 
-      {lightboxOpen && (
+      <div ref={trackRef} className="work-carousel-track">
+        {items.map((photo, idx) => (
+          <article key={photo.id} className="work-slide-card">
+            <button
+              type="button"
+              className="work-photo-btn"
+              onClick={() => setLightboxIndex(idx)}
+              aria-label={`View ${photo.title}`}
+            >
+              <div className="work-photo-frame">
+                <img src={photo.src} alt={photo.title} loading="lazy" />
+                <span className="work-photo-zoom" aria-hidden="true">
+                  <Maximize2 size={15} />
+                </span>
+              </div>
+              <div className="work-photo-info">
+                <span className="eyebrow">{photo.category}</span>
+                <h3>{photo.title}</h3>
+                <p>{photo.application}</p>
+              </div>
+            </button>
+          </article>
+        ))}
+      </div>
+
+      {activePhoto && lightboxIndex !== null && (
         <div
           className="work-lightbox"
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          onClick={() => setLightboxOpen(false)}
+          onClick={() => setLightboxIndex(null)}
         >
           <div className="work-lightbox-inner" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="work-lightbox-close"
               aria-label="Close photo preview"
-              onClick={() => setLightboxOpen(false)}
+              onClick={() => setLightboxIndex(null)}
             >
               <X size={20} />
             </button>
@@ -481,7 +391,9 @@ export function WorkShowcase({
               type="button"
               className="work-lightbox-nav is-prev"
               aria-label="Previous photo"
-              onClick={goPrev}
+              onClick={() =>
+                setLightboxIndex((lightboxIndex - 1 + items.length) % items.length)
+              }
             >
               <ChevronLeft size={22} />
             </button>
@@ -490,13 +402,13 @@ export function WorkShowcase({
               type="button"
               className="work-lightbox-nav is-next"
               aria-label="Next photo"
-              onClick={goNext}
+              onClick={() => setLightboxIndex((lightboxIndex + 1) % items.length)}
             >
               <ChevronRight size={22} />
             </button>
             <div className="work-lightbox-caption">
               <span className="eyebrow">
-                {safeIndex + 1} / {items.length} — {activePhoto.category}
+                {lightboxIndex + 1} / {items.length} — {activePhoto.category}
               </span>
               <h3>{activePhoto.title}</h3>
               <p>{activePhoto.application}</p>
