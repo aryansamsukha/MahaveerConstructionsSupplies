@@ -248,18 +248,28 @@ export function WorkShowcase({
 }) {
   const [activeCategory, setActiveCategory] = useState<string>("All Applications");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
 
   const items =
     activeCategory === "All Applications"
       ? workGallery
       : workGallery.filter((item) => item.category === activeCategory);
 
-  useEffect(() => {
-    if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
-    }
-  }, [activeCategory]);
+  const indexedItems = items.map((photo, originalIndex) => ({ photo, originalIndex }));
+  const half = Math.ceil(indexedItems.length / 2);
+  const rawRowOne = indexedItems.slice(0, half);
+  const rawRowTwo = indexedItems.slice(half);
+
+  const ensureMin = <T,>(arr: T[], min = 5): T[] => {
+    if (arr.length === 0) return indexedItems;
+    const out = [...arr];
+    while (out.length < min) out.push(...arr);
+    return out;
+  };
+
+  const rowOneBase = ensureMin(rawRowOne);
+  const rowTwoBase = ensureMin(rawRowTwo.length ? rawRowTwo : rawRowOne);
+  const rowOne = [...rowOneBase, ...rowOneBase];
+  const rowTwo = [...rowTwoBase, ...rowTwoBase];
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -278,96 +288,116 @@ export function WorkShowcase({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightboxIndex, items.length]);
 
-  const scrollTrack = (dir: -1 | 1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.max(320, el.clientWidth * 0.72);
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
-  };
-
   const activePhoto = lightboxIndex !== null ? items[lightboxIndex] : null;
 
   return (
-    <section className="section container work-showcase-section">
-      <SectionHeading
-        label="ON-SITE APPLICATIONS"
-        title={
-          <>
-            Real site work.
-            <br />
-            Proven <em>usability.</em>
-          </>
-        }
-      >
-        <div className="work-header-actions">
-          <div className="work-nav-arrows">
-            <button
-              type="button"
-              onClick={() => scrollTrack(-1)}
-              aria-label="Scroll applications left"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTrack(1)}
-              aria-label="Scroll applications right"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-          {isHome && (
+    <section className="section work-showcase-section">
+      <div className="container">
+        <SectionHeading
+          label="ON-SITE APPLICATIONS"
+          title={
+            <>
+              Real site work.
+              <br />
+              Proven <em>usability.</em>
+            </>
+          }
+        >
+          {isHome ? (
             <Button asChild variant="link" className="text-action">
               <Link to="/projects">
                 All projects
                 <ArrowUpRight />
               </Link>
             </Button>
+          ) : (
+            <QuoteLink>Discuss your site</QuoteLink>
           )}
-        </div>
-      </SectionHeading>
+        </SectionHeading>
 
-      <div className="work-filter-bar" role="tablist" aria-label="Filter site application stages">
-        {WORK_CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === cat}
-            className={`work-filter-pill ${activeCategory === cat ? "is-active" : ""}`}
-            onClick={() => {
-              setActiveCategory(cat);
-              setLightboxIndex(null);
-            }}
-          >
-            {cat}
-          </button>
-        ))}
+        <div className="work-filter-bar" role="tablist" aria-label="Filter site application stages">
+          {WORK_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === cat}
+              className={`work-filter-pill ${activeCategory === cat ? "is-active" : ""}`}
+              onClick={() => {
+                setActiveCategory(cat);
+                setLightboxIndex(null);
+              }}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div ref={trackRef} className="work-carousel-track">
-        {items.map((photo, idx) => (
-          <article key={photo.id} className="work-slide-card">
-            <button
-              type="button"
-              className="work-photo-btn"
-              onClick={() => setLightboxIndex(idx)}
-              aria-label={`View ${photo.title}`}
-            >
-              <div className="work-photo-frame">
-                <img src={photo.src} alt={photo.title} loading="lazy" />
-                <span className="work-photo-zoom" aria-hidden="true">
-                  <Maximize2 size={15} />
-                </span>
-              </div>
-              <div className="work-photo-info">
-                <span className="eyebrow">{photo.category}</span>
-                <h3>{photo.title}</h3>
-                <p>{photo.application}</p>
-              </div>
-            </button>
-          </article>
-        ))}
+      <div className="work-marquee-rows" aria-label="Dual-row site application slider">
+        <div className="work-marquee">
+          <div className="work-marquee-track is-right" key={`r1-${activeCategory}`}>
+            {rowOne.map(({ photo, originalIndex }, idx) => (
+              <article
+                key={`r1-${photo.id}-${idx}`}
+                className="work-slide-card"
+                aria-hidden={idx >= rowOneBase.length}
+              >
+                <button
+                  type="button"
+                  className="work-photo-btn"
+                  tabIndex={idx >= rowOneBase.length ? -1 : undefined}
+                  onClick={() => setLightboxIndex(originalIndex)}
+                  aria-label={`View ${photo.title}`}
+                >
+                  <div className="work-photo-frame">
+                    <img src={photo.src} alt={photo.title} loading="lazy" />
+                    <span className="work-photo-zoom" aria-hidden="true">
+                      <Maximize2 size={15} />
+                    </span>
+                  </div>
+                  <div className="work-photo-info">
+                    <span className="eyebrow">{photo.category}</span>
+                    <h3>{photo.title}</h3>
+                    <p>{photo.application}</p>
+                  </div>
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="work-marquee">
+          <div className="work-marquee-track is-left" key={`r2-${activeCategory}`}>
+            {rowTwo.map(({ photo, originalIndex }, idx) => (
+              <article
+                key={`r2-${photo.id}-${idx}`}
+                className="work-slide-card"
+                aria-hidden={idx >= rowTwoBase.length}
+              >
+                <button
+                  type="button"
+                  className="work-photo-btn"
+                  tabIndex={idx >= rowTwoBase.length ? -1 : undefined}
+                  onClick={() => setLightboxIndex(originalIndex)}
+                  aria-label={`View ${photo.title}`}
+                >
+                  <div className="work-photo-frame">
+                    <img src={photo.src} alt={photo.title} loading="lazy" />
+                    <span className="work-photo-zoom" aria-hidden="true">
+                      <Maximize2 size={15} />
+                    </span>
+                  </div>
+                  <div className="work-photo-info">
+                    <span className="eyebrow">{photo.category}</span>
+                    <h3>{photo.title}</h3>
+                    <p>{photo.application}</p>
+                  </div>
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
 
       {activePhoto && lightboxIndex !== null && (
